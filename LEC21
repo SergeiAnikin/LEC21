@@ -1,0 +1,58 @@
+#include <iostream>
+#include <windows.h>
+#include <locale>
+#include <vector>
+
+using namespace std;
+
+void drawRecursiveSquare(vector<vector<char>>& grid, int x, int y, int size, char texture) {
+    if (size <= 1) return;
+
+    for (int i = 0; i < size; i++) {
+        grid[y][x + i] = texture;
+        grid[y + size - 1][x + i] = texture;
+        grid[y + i][x] = texture;
+        grid[y + i][x + size - 1] = texture;
+    }
+
+    drawRecursiveSquare(grid, x + 2, y + 2, size - 4, texture);
+}
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+
+    system("cls");
+
+    cout << "[ + ] Фигура: \"Рекурсивный квадрат\"" << endl << endl;
+
+    int size;
+    cout << "[ + ] Размер:\t";
+    cin >> size;
+
+    if (size % 2 == 0) {
+        size++;
+        cout << "[ ! ] Размер увеличен до " << size << " для симметрии" << endl;
+    }
+
+    char texture;
+    cout << "[ + ] Текстура:\t";
+    cin >> texture;
+
+    cout << endl << "[ + ] Результат:" << endl << endl;
+
+    vector<vector<char>> grid(size, vector<char>(size, '.'));
+
+    drawRecursiveSquare(grid, 0, 0, size, texture);
+
+    for (int i = 0; i < size; i++) {
+        for (int j = 0; j < size; j++) {
+            cout << grid[i][j];
+
+            if (j < size - 1) {
+                cout << "     ";
+            }
+        }
+        cout << endl;
+    }
+
+    return 0;
